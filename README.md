@@ -47,6 +47,19 @@ Packaging validates the configuration, palette references, fonts and syntax file
 - The [syntax files](themes/vue/syntax) map the original CodeMirror colours to TextMate scopes. Token colours may vary by language.
 - Before release, check appearance switching, long documents, mixed CJK text and code, and HTML, PDF and Word exports. Word omits the supplemental CSS.
 
+## GitHub Actions and releases
+
+The [workflow](.github/workflows/release.yml) validates the theme, runs regression tests and builds a package on branch pushes and pull requests. On a fork, check that workflows are enabled in the **Actions** tab.
+
+Before releasing, update the version in `themes/vue/theme.toml`, the installation instructions and the [changelog](CHANGELOG.md). Commit and push to `feat_v2`. Once CI passes, tag that same commit. For example, to publish 2.0.0, run the following commands.
+
+```sh
+git tag v2.0.0
+git push origin v2.0.0
+```
+
+Pushing a tag starting with `v` reruns the checks. The tag must match the theme version exactly. On success, the workflow creates a [GitHub Release](https://github.com/Zzhanp/typora-vue-theme/releases) with the tested package attached. Branch pushes never publish releases.
+
 ## Credits and licences
 
 - [blinkfox/typora-vue-theme](https://github.com/blinkfox/typora-vue-theme) — Original Vue theme design and implementation

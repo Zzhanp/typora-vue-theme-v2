@@ -47,6 +47,19 @@ python scripts/package.py
 - [syntax](themes/vue/syntax) 包含两份 TextMate 配色。旧版 CodeMirror 规则按语义迁移，不同语言的着色可能略有差异。
 - 发布前在 Typora 中检查明暗切换、长文档滚动、中文与代码混排、HTML、PDF 和 Word 导出。Word 不应用补充 CSS。
 
+## GitHub Actions 与发布
+
+[工作流](.github/workflows/release.yml) 在分支推送和拉取请求时校验主题、运行回归测试并打包。首次使用 Fork 时，先在 GitHub 的 **Actions** 页面确认工作流已启用。
+
+发布前更新 `themes/vue/theme.toml` 中的版本号、安装说明和 [CHANGELOG](CHANGELOG.md)，提交并推送到 `feat_v2`。确认该提交的 CI 通过后，从同一提交创建并推送标签。例如，发布 2.0.0 时执行以下命令。
+
+```sh
+git tag v2.0.0
+git push origin v2.0.0
+```
+
+推送以 `v` 开头的标签会重新运行检查。标签必须与主题版本完全匹配。检查通过后，工作流自动创建 [GitHub Release](https://github.com/Zzhanp/typora-vue-theme/releases)，并附上本次构建的安装包。普通分支推送不会发布。
+
 ## 来源与许可
 
 - [blinkfox/typora-vue-theme](https://github.com/blinkfox/typora-vue-theme) — 原版 Vue 主题设计与实现

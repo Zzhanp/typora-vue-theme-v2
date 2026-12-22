@@ -1,0 +1,87 @@
+name: Vue theme CI and release
+
+"on":
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.event_name == 'pull_request' || !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+      - name: Install validation dependencies
+        run: python -m pip install -r scripts/requirements.txt
+      - name: Validate theme
+        run: python scripts/validate.py
+      - name: Run regression tests
+        run: python scripts/test_release.py
+      - name: Build and check the package
+        run: |
+          python scripts/package.py
+          python - <<'PY'
+          import os
+          import tomllib
+          from pathlib import Path
+
+          theme = tomllib.loads(Path("themes/vue/theme.toml").read_text("utf-8"))
+          version = theme["version"]
+          if os.environ["GITHUB_REF_TYPE"] == "tag" and os.environ["GITHUB_REF_NAME"] != f"v{version}":
+              raise SystemExit(f"Expected tag v{version} for this theme")
+          package = Path(f"dist/vue-{version}.typora-theme")
+          if not package.is_file():
+              raise SystemExit(f"Missing package: {package}")
+          PY
+      - name: Save the tested release package
+        if: github.event_name == 'push' && github.ref_type == 'tag'
+        uses: actions/upload-artifact@v7
+        with:
+          name: vue-theme
+          path: dist/vue-*.typora-theme
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    needs: build
+    if: github.event_name == 'push' && github.ref_type == 'tag' && !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: vue-theme
+          path: dist
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="$GITHUB_REF_NAME"
+          asset="dist/vue-${tag#v}.typora-theme"
+          test -s "$asset"
+          base="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$tag"
+          cat > notes.md <<EOF_NOTES
+          Download **$(basename "$asset")** below and open it in Typora 2. Select **Vue** and set Appearance to **Auto** to follow the system.
+
+          下载下方的 **$(basename "$asset")** 并用 Typora 2 打开。选择 **Vue** 主题，将外观设为「自动」即可跟随系统。
+
+          [中文安装说明]($base/README_CN.md) · [Installation guide]($base/README.md) · [Changelog]($base/CHANGELOG.md)
+
+          Forked from [blinkfox/typora-vue-theme](https://github.com/blinkfox/typora-vue-theme) with the dark design from [MamoruDS](https://github.com/MamoruDS/typora-vue-dark-theme). Typora 2 port by [Zzhanp](https://github.com/Zzhanp).
+          EOF_NOTES
+          gh release create "$tag" "$asset" --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --title "Vue for Typora 2 · $tag" --notes-file notes.md
