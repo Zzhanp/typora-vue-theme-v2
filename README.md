@@ -1,34 +1,56 @@
-# typora-vue-theme
+# Vue for Typora 2
 
-[![HitCount](http://hits.dwyl.io/blinkfox/typora-vue-theme.svg)](http://hits.dwyl.io/blinkfox/typora-vue-theme) [![GitHub issues](https://img.shields.io/github/issues/blinkfox/typora-vue-theme.svg)](https://github.com/blinkfox/typora-vue-theme/issues) [![GitHub license](https://img.shields.io/github/license/blinkfox/typora-vue-theme.svg)](https://github.com/blinkfox/typora-vue-theme/blob/master/LICENSE) [![GitHub forks](https://img.shields.io/github/forks/blinkfox/typora-vue-theme.svg)](https://github.com/blinkfox/typora-vue-theme/network) [![GitHub stars](https://img.shields.io/github/stars/blinkfox/typora-vue-theme.svg)](https://github.com/blinkfox/typora-vue-theme/stargazers)
+[中文](README_CN.md) · [Changelog](CHANGELOG.md) · [Sample document](examples/preview.md) · [Typora 1.x](https://github.com/Zzhanp/typora-vue-theme/tree/master)
 
-[中文](README_CN.md)
+This project is a fork of [blinkfox/typora-vue-theme](https://github.com/blinkfox/typora-vue-theme). [Zzhanp](https://github.com/Zzhanp) ported the theme to Typora 2’s native theme format and added automatic light and dark mode switching.
 
-> This is a typora theme inspired by [Vue](http://vuejs.org/) document style.
-
-## Introduction
-
-[Typora](https://www.typora.io/) is a markdown editor and reader that supports real-time preview. It supports `Windows`, `macOS`, `Linux` platforms. Typora is a qualified Markdown editor that supports images, lists, tables, codes, formulas, catalogs, etc. At the same time, typora also supports (one-click) dynamic preview function, so that everything becomes so clean and pure. And there are various theme templates. **[typora-vue-theme](https://github.com/blinkfox/typora-vue-theme) inspired by [Vue](https://vuejs.org/) document style**.
+Vue keeps the green links, quote bars and orange inline code of the classic Vue documentation. Select **Vue** once and the document, sidebar and syntax highlighting follow Typora’s appearance.
 
 ## Install
 
-1. [Download](https://codeload.github.com/blinkfox/typora-vue-theme/zip/master) this theme from Github, then you can get the `vue.css`, `vue-dark.css` files and the `vue` folder.
-2. Open typora. Click "**Open Theme Folder**" button from `Preference Panel` → `Apperance` section.
-3. Put `vue.css`, `vue-dark.css` and `vue` folder into the opened folder, make sure your css files are directly under that directory.
-4. Close and reopen Typora and select `Theme` → `Vue` or `Vue Dark` from the menu bar.
+Choose either option in Typora 2. Neither requires Python.
 
-## Screenshots
+- **Package** — Open `vue-2.0.0.typora-theme` in Typora and confirm installation.
+- **Source** — Choose **Settings → View → Open Folder**. Find or create `Themes` there and copy the entire [themes/vue](themes/vue) folder into it. Check that `Themes/vue/theme.toml` exists alongside the bundled fonts and syntax files.
 
-![Screenshot 1](http://static.blinkfox.com/typora_vue_theme_screen_01.png)
+Select **Vue** in **Settings → View**. Set Appearance to Auto to follow the system, or choose Light or Dark. Switch appearance with the [sample document](examples/preview.md) open to check the tables, quotes and code blocks.
 
-![Screenshot 2](http://static.blinkfox.com/typora_vue_theme_screen_02.png)
+## Upgrade from Typora 1.x
 
-![Screenshot 3](http://static.blinkfox.com/typora_vue_theme_screen_03.png)
+| Previous choice | Typora 2 settings |
+| --- | --- |
+| Vue | Vue with Light appearance |
+| Vue Dark | Vue with Dark appearance |
+| Follow the system | Vue with Auto appearance |
 
-### Vue Dark
+Your Markdown files need no conversion. Keep `vue.css`, `vue-dark.css` and `vue/` for Typora 1.x. If the destination already contains a folder named `vue`, back it up and replace it as a unit to avoid mixing versions.
 
-![Screenshot 4](https://github.com/MamoruDS/typora-vue-theme/raw/master/screenshots/screenshot_01.png)
+Port personal CSS with the [Typora migration guide](https://docs.typora.io/extensions/themes#converting-a-typora-1-theme). If the font, size, line spacing or column width looks unexpected, check your overrides in **Settings → View**. They take precedence over theme defaults.
 
-![Screenshot 5](https://github.com/MamoruDS/typora-vue-theme/raw/master/screenshots/screenshot_02.png)
+## Develop and package
 
-> **Thanks**: This `vue-dark.css` by [typora-vue-dark-theme](https://github.com/MamoruDS/typora-vue-dark-theme).
+Run from the repository root with Python 3.11 or newer. On Windows activate the environment with `.venv\Scripts\activate`.
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r scripts/requirements.txt
+python scripts/validate.py
+python scripts/test_release.py
+python scripts/package.py
+```
+
+Packaging validates the configuration, palette references, fonts and syntax files before writing `dist/vue-2.0.0.typora-theme`. The validator uses a local snapshot of the [official schema](https://docs.typora.io/schema/theme-1.json) and works offline after dependency installation.
+
+- Edit [theme.toml](themes/vue/theme.toml) for typography, light and dark palettes, window colours and font declarations. Switch back to Typora to reload a local theme.
+- Keep [theme.css](themes/vue/theme.css) for decorative rules. Typora measures block geometry for long documents.
+- The [syntax files](themes/vue/syntax) map the original CodeMirror colours to TextMate scopes. Token colours may vary by language.
+- Before release, check appearance switching, long documents, mixed CJK text and code, and HTML, PDF and Word exports. Word omits the supplemental CSS.
+
+## Credits and licences
+
+- [blinkfox/typora-vue-theme](https://github.com/blinkfox/typora-vue-theme) — Original Vue theme design and implementation
+- [MamoruDS/typora-vue-dark-theme](https://github.com/MamoruDS/typora-vue-dark-theme) — Dark theme design
+- [Zzhanp](https://github.com/Zzhanp) — Typora 2 port, automatic appearance switching and packaging tools
+
+The project uses [Apache 2.0](LICENSE). Bundled [Source Sans Pro](themes/vue/fonts/source-sans-pro/OFL.txt) and [Roboto Mono](themes/vue/fonts/roboto-mono/NOTICE.txt) retain their respective licences. Ubuntu and Fira Code are used only when available locally.

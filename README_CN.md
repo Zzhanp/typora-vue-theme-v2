@@ -1,34 +1,56 @@
-# typora-vue-theme
+# Vue · Typora 2 主题
 
-[![HitCount](http://hits.dwyl.io/blinkfox/typora-vue-theme.svg)](http://hits.dwyl.io/blinkfox/typora-vue-theme) [![GitHub issues](https://img.shields.io/github/issues/blinkfox/typora-vue-theme.svg)](https://github.com/blinkfox/typora-vue-theme/issues) [![GitHub license](https://img.shields.io/github/license/blinkfox/typora-vue-theme.svg)](https://github.com/blinkfox/typora-vue-theme/blob/master/LICENSE) [![GitHub forks](https://img.shields.io/github/forks/blinkfox/typora-vue-theme.svg)](https://github.com/blinkfox/typora-vue-theme/network) [![GitHub stars](https://img.shields.io/github/stars/blinkfox/typora-vue-theme.svg)](https://github.com/blinkfox/typora-vue-theme/stargazers)
+[English](README.md) · [更新记录](CHANGELOG.md) · [示例文档](examples/preview.md) · [Typora 1.x 版本](https://github.com/Zzhanp/typora-vue-theme/tree/master)
 
-[English](README.md)
+本项目 Fork 自 [blinkfox/typora-vue-theme](https://github.com/blinkfox/typora-vue-theme)。[Zzhanp](https://github.com/Zzhanp) 将原主题迁移到 Typora 2 的原生主题架构，并加入自动明暗切换。
 
-> 这是 Typora Markdown 编辑器的类似 Vue 文档风格的自定义主题。
+Vue 保留了经典 Vue 文档的绿色链接、引用竖线和橙色行内代码。选择一次 **Vue**，正文、侧栏和代码高亮就会随 Typora 外观一起切换。
 
-## 简介
+## 安装
 
-[Typora](https://www.typora.io/)是一款支持实时预览的 Markdown 编辑器和阅读器，支持`Windows`、`macOS`、`Linux`三大平台。Typora 作为一款合格的 Markdown 编辑器，支持图片、列表、表格、代码、公式、目录等功能，同时这款软件还支持（一键）动态预览功能，让一切都变得如此干净、纯粹。并且有多种主题模板。**[typora-vue-theme](https://github.com/blinkfox/typora-vue-theme)就是参考了[Vue](https://vuejs.org/)文档风格而开发的一个 Typora 自定义主题**。
+使用 Typora 2，任选一种方式安装。普通用户无需安装 Python。
 
-## 安装主题
+- **安装包**　用 Typora 打开 `vue-2.0.0.typora-theme`，确认安装。
+- **从源码安装**　在 Typora 中选择「设置 → 视图 → 打开文件夹」。在打开的目录中找到或新建 `Themes`，把本仓库的整个 [themes/vue](themes/vue) 文件夹复制进去。最终路径应为 `Themes/vue/theme.toml`，字体和语法高亮文件也要一起保留。
 
-1. 下载本主题中的`vue.css`、`vue-dark.css`文件和包含字体的`vue`文件夹；
-2. 打开 Typora，点击“**偏好设置**” => “**打开主题文件夹**”按钮，将弹出 Typora 的主题文件夹；
-3. 将下载好的`vue.css`和`vue-dark.css`文件和包含字体的`vue`文件夹放到 Typora 的主题文件夹中；
-4. 关闭并重新打开 Typora，从菜单栏中选择 “**主题**” => “**Vue**” 或者 “**Vue Dark**” 即可。
+在「设置 → 视图」中选择 **Vue**。外观设为「自动」时跟随系统，也可以固定为浅色或深色。打开[示例文档](examples/preview.md)，切换外观，检查表格、引用和代码块。
 
-## 效果图
+## 从 Typora 1.x 升级
 
-![vue主题效果图1](http://static.blinkfox.com/typora_vue_theme_screen_01.png)
+| 原来的选择 | Typora 2 中的设置 |
+| --- | --- |
+| Vue | 主题选 Vue，外观选浅色 |
+| Vue Dark | 主题选 Vue，外观选深色 |
+| 随系统切换 | 主题选 Vue，外观选自动 |
 
-![vue主题效果图2](http://static.blinkfox.com/typora_vue_theme_screen_02.png)
+Markdown 文件无需转换。保留旧版的 `vue.css`、`vue-dark.css` 和 `vue/`，以便继续在 Typora 1.x 中使用。若目标目录已有同名文件夹，先备份，再整体替换，避免混用两代资源。
 
-![vue主题效果图3](http://static.blinkfox.com/typora_vue_theme_screen_03.png)
+旧版自定义 CSS 需要按 [Typora 迁移指南](https://docs.typora.io/extensions/themes#converting-a-typora-1-theme) 重新适配。若字体、字号、行高或正文宽度与预期不同，先检查「设置 → 视图」里的个人设置。它们优先于主题默认值。
 
-### Vue Dark
+## 开发与打包
 
-![Screenshot 4](https://github.com/MamoruDS/typora-vue-theme/raw/master/screenshots/screenshot_01.png)
+使用 Python 3.11 或更高版本。在仓库根目录运行以下命令。Windows 下可将激活命令换成 `.venv\Scripts\activate`。
 
-![Screenshot 5](https://github.com/MamoruDS/typora-vue-theme/raw/master/screenshots/screenshot_02.png)
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r scripts/requirements.txt
+python scripts/validate.py
+python scripts/test_release.py
+python scripts/package.py
+```
 
-> **感谢**: 本主题中的`vue-dark.css`来自[typora-vue-dark-theme](https://github.com/MamoruDS/typora-vue-dark-theme).
+打包前会自动校验配置、配色引用、字体和语法高亮资源，生成 `dist/vue-2.0.0.typora-theme`。脚本使用随仓库保存的 [官方 Schema](https://docs.typora.io/schema/theme-1.json) 快照，安装依赖后可以离线运行。
+
+- [theme.toml](themes/vue/theme.toml) 管理排版、明暗配色、界面和字体。装入本地主题目录后，切回 Typora 可重新加载。
+- [theme.css](themes/vue/theme.css) 仅补充链接和高亮装饰。长文档布局交给 Typora 管理。
+- [syntax](themes/vue/syntax) 包含两份 TextMate 配色。旧版 CodeMirror 规则按语义迁移，不同语言的着色可能略有差异。
+- 发布前在 Typora 中检查明暗切换、长文档滚动、中文与代码混排、HTML、PDF 和 Word 导出。Word 不应用补充 CSS。
+
+## 来源与许可
+
+- [blinkfox/typora-vue-theme](https://github.com/blinkfox/typora-vue-theme) — 原版 Vue 主题设计与实现
+- [MamoruDS/typora-vue-dark-theme](https://github.com/MamoruDS/typora-vue-dark-theme) — 深色主题设计
+- [Zzhanp](https://github.com/Zzhanp) — Typora 2 适配、自动明暗切换与打包工具
+
+项目采用 [Apache 2.0](LICENSE)。内置的 [Source Sans Pro](themes/vue/fonts/source-sans-pro/OFL.txt) 和 [Roboto Mono](themes/vue/fonts/roboto-mono/NOTICE.txt) 保留原字体授权。Ubuntu 和 Fira Code 仅在本机已安装时使用。
