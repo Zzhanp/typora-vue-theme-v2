@@ -1,0 +1,10 @@
+/* Decorative rules only. Typora measures block geometry from theme.toml. */
+:is(.ty-document, .typora-export-content) a {
+  font-weight: 600;
+}
+
+:is(.ty-document, .typora-export-content) mark {
+  color: #222;
+  font-weight: 500;
+  border-radius: 2px;
+}

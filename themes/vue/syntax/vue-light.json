@@ -1,0 +1,58 @@
+{
+  "name": "vue-light",
+  "type": "light",
+  "colors": {
+    "editor.background": "#f8f8f8",
+    "editor.foreground": "#34495e"
+  },
+  "tokenColors": [
+    {
+      "scope": "comment",
+      "settings": {
+        "foreground": "#75695f"
+      }
+    },
+    {
+      "scope": "keyword",
+      "settings": {
+        "foreground": "#a71d5d"
+      }
+    },
+    {
+      "scope": "constant.numeric",
+      "settings": {
+        "foreground": "#0086b3"
+      }
+    },
+    {
+      "scope": "entity.name.function",
+      "settings": {
+        "foreground": "#795da3"
+      }
+    },
+    {
+      "scope": "entity.name.tag",
+      "settings": {
+        "foreground": "#63a35c"
+      }
+    },
+    {
+      "scope": "support.function",
+      "settings": {
+        "foreground": "#0086b3"
+      }
+    },
+    {
+      "scope": "string",
+      "settings": {
+        "foreground": "#22a2c9"
+      }
+    },
+    {
+      "scope": "markup.underline.link",
+      "settings": {
+        "foreground": "#22a2c9"
+      }
+    }
+  ]
+}
