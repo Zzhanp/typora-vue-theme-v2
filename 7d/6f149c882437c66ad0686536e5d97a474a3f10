@@ -1,0 +1,30 @@
+.gitignore
+  s_bbc5510396ebc5::t_87df97b16ca6d8 1-4
+scripts/requirements.txt
+  s_bbc5510396ebc5::t_87df97b16ca6d8 1
+scripts/validate.py
+  s_bbc5510396ebc5::t_5eb22bb6071695 3,19-21,47-48,56-62
+  s_bbc5510396ebc5::t_87df97b16ca6d8 1-2,4-18,22-46,49-55,63-83
+scripts/theme-1.json
+  s_bbc5510396ebc5::t_87df97b16ca6d8 1-4085
+scripts/test_release.py
+  s_bbc5510396ebc5::t_5eb22bb6071695 1-64
+scripts/package.py
+  s_bbc5510396ebc5::t_87df97b16ca6d8 1-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "7d6f149c882437c66ad0686536e5d97a474a3f10",
+  "prompts": {},
+  "sessions": {
+    "s_bbc5510396ebc5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29c90-e70d-7cc0-9fb3-b4e8e6f443df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhangzhanpeng18 <zhangzhanpeng18@jd.com>"
+    }
+  }
+}
