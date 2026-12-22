@@ -1,6 +1,6 @@
 # Vue for Typora 2
 
-[中文](README_CN.md) · [Changelog](CHANGELOG.md) · [Sample document](examples/preview.md) · [Typora 1.x](https://github.com/Zzhanp/typora-vue-theme/tree/master)
+[中文](README_CN.md) · [Changelog](CHANGELOG.md) · [Sample document](examples/preview.md) · [Typora 1.x](https://github.com/Zzhanp/typora-vue-theme-v2/tree/master)
 
 This project is a fork of [blinkfox/typora-vue-theme](https://github.com/blinkfox/typora-vue-theme). [Zzhanp](https://github.com/Zzhanp) ported the theme to Typora 2’s native theme format and added automatic light and dark mode switching.
 
@@ -58,7 +58,7 @@ git tag v2.0.0
 git push origin v2.0.0
 ```
 
-Pushing a tag starting with `v` reruns the checks. The tag must match the theme version exactly. On success, the workflow creates a [GitHub Release](https://github.com/Zzhanp/typora-vue-theme/releases) with the tested package attached. Branch pushes never publish releases.
+Pushing a tag starting with `v` reruns the checks. The tag must match the theme version exactly. On success, the workflow creates a [GitHub Release](https://github.com/Zzhanp/typora-vue-theme-v2/releases) with the tested package attached. Branch pushes never publish releases.
 
 ## Credits and licences
 

@@ -1,6 +1,6 @@
 # Vue · Typora 2 主题
 
-[English](README.md) · [更新记录](CHANGELOG.md) · [示例文档](examples/preview.md) · [Typora 1.x 版本](https://github.com/Zzhanp/typora-vue-theme/tree/master)
+[English](README.md) · [更新记录](CHANGELOG.md) · [示例文档](examples/preview.md) · [Typora 1.x 版本](https://github.com/Zzhanp/typora-vue-theme-v2/tree/master)
 
 本项目 Fork 自 [blinkfox/typora-vue-theme](https://github.com/blinkfox/typora-vue-theme)。[Zzhanp](https://github.com/Zzhanp) 将原主题迁移到 Typora 2 的原生主题架构，并加入自动明暗切换。
 
@@ -58,7 +58,7 @@ git tag v2.0.0
 git push origin v2.0.0
 ```
 
-推送以 `v` 开头的标签会重新运行检查。标签必须与主题版本完全匹配。检查通过后，工作流自动创建 [GitHub Release](https://github.com/Zzhanp/typora-vue-theme/releases)，并附上本次构建的安装包。普通分支推送不会发布。
+推送以 `v` 开头的标签会重新运行检查。标签必须与主题版本完全匹配。检查通过后，工作流自动创建 [GitHub Release](https://github.com/Zzhanp/typora-vue-theme-v2/releases)，并附上本次构建的安装包。普通分支推送不会发布。
 
 ## 来源与许可
 
