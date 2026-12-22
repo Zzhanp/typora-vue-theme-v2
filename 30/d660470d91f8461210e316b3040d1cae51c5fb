@@ -1,0 +1,32 @@
+themes/vue/fonts/source-sans-pro/OFL.txt
+  s_bbc5510396ebc5::t_87df97b16ca6d8 1-93
+themes/vue/theme.css
+  s_bbc5510396ebc5::t_87df97b16ca6d8 1-10
+themes/vue/fonts/roboto-mono/NOTICE.txt
+  s_bbc5510396ebc5::t_87df97b16ca6d8 1-3
+themes/vue/theme.toml
+  s_bbc5510396ebc5::t_87df97b16ca6d8 1-2,4-308
+  s_bbc5510396ebc5::t_3b64dc2b546def 3
+themes/vue/syntax/vue-light.json
+  s_bbc5510396ebc5::t_87df97b16ca6d8 1-58
+themes/vue/syntax/vue-dark.json
+  s_bbc5510396ebc5::t_87df97b16ca6d8 1-100
+themes/vue/LICENSE
+  s_bbc5510396ebc5::t_87df97b16ca6d8 1-201
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "30d660470d91f8461210e316b3040d1cae51c5fb",
+  "prompts": {},
+  "sessions": {
+    "s_bbc5510396ebc5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29c90-e70d-7cc0-9fb3-b4e8e6f443df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhangzhanpeng18 <zhangzhanpeng18@jd.com>"
+    }
+  }
+}
